@@ -5,6 +5,10 @@
 <title>Cluedo – Σημειώσεις</title>
 <meta name="claude:search" content="Ψηφιακό φύλλο σημειώσεων για το επιτραπέζιο Cluedo. Διαλέγεις πόσοι παίζουν, βάζεις ονόματα και αρχικά, και σημειώνεις για κάθε ύποπτο, όπλο και δωμάτιο με γράμμα, μικρό χ, μεγάλο Χ ή τικ. Μοιάζει με το χάρτινο φύλλο της Hasbro.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10221a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--paper:#f3f1ec;--ink:#34405a;--line:#6b7488;--soft:#e7e4dc;--red:#d4202a;--green:#1f9d55;--card:#fbfaf7;--accent:#34405a;--onaccent:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -233,6 +237,7 @@ document.getElementById("sel").onchange=function(){cur.s=this.value;commit();dra
 document.getElementById("done").onclick=closeSheet;
 document.getElementById("shade").onclick=closeSheet;
 try{render()}catch(e){S.step="setup";S.players.forEach(function(p){p.ci=null});try{render()}catch(e2){S={step:"setup",n:4,players:[],cells:{}};render()}}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
 </html>
