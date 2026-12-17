@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Cluedo – Σημειώσεις</title>
+<meta name="claude:search" content="Ψηφιακό φύλλο σημειώσεων για το επιτραπέζιο Cluedo. Διαλέγεις πόσοι παίζουν, βάζεις ονόματα και αρχικά, και σημειώνεις για κάθε ύποπτο, όπλο και δωμάτιο με γράμμα, μικρό χ, μεγάλο Χ ή τικ. Μοιάζει με το χάρτινο φύλλο της Hasbro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--paper:#f3f1ec;--ink:#34405a;--line:#6b7488;--soft:#e7e4dc;--red:#d4202a;--green:#1f9d55;--card:#fbfaf7;--accent:#34405a;--onaccent:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1e26;--ink:#dfe4f0;--line:#6a7388;--soft:#262a35;--red:#ff5560;--green:#43d17f;--card:#232733;--accent:#aab7d8;--onaccent:#1b1e26}}
+:root[data-theme="dark"]{--paper:#1b1e26;--ink:#dfe4f0;--line:#6a7388;--soft:#262a35;--red:#ff5560;--green:#43d17f;--card:#232733;--accent:#aab7d8;--onaccent:#1b1e26}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:16px}
+h1{font-size:44px;line-height:1;margin:18px 16px 4px;font-weight:900;letter-spacing:-1.5px}
+.sub{margin:0 16px 18px;opacity:.75}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:40px}
+.seg{display:flex;gap:8px;margin:8px 16px 16px}
+.seg button{flex:1;padding:14px 0;font-size:20px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px}
+.seg button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.lbl{margin:0 16px 6px;font-weight:700}
+.prow{display:flex;gap:8px;margin:0 16px 10px}
+.prow input{padding:12px;font-size:17px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+.prow .nm{flex:1}.prow .lt{width:64px;text-align:center;font-weight:800;text-transform:uppercase}
+.go{display:block;width:calc(100% - 32px);margin:20px 16px 0;padding:16px;font-size:18px;font-weight:800;border:0;border-radius:12px;background:var(--accent);color:var(--onaccent)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 0}
+.top h2{margin:0;font-size:28px;font-weight:900;letter-spacing:-1px}
+.top button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700}
+.sec{margin:14px 8px 0}
+.sec h3{margin:0 8px 4px;font-size:20px;font-weight:900;letter-spacing:3px}
+.grid{display:grid;border:2px solid var(--line);border-radius:4px;background:var(--card);overflow:hidden}
+.hd{padding:6px 2px;text-align:center;font-size:11px;font-weight:700;border-left:1px solid var(--line);border-bottom:2px solid var(--line);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:var(--soft)}
+.hd b{display:block;font-size:17px}
+.rl{padding:0 8px;display:flex;align-items:center;font-size:14px;font-weight:600;border-top:1px solid var(--line);min-height:46px}
+.c{position:relative;border:0;border-left:1px solid var(--line);border-top:1px solid var(--line);background:transparent;color:var(--ink);min-height:46px;padding:0;font:inherit;display:flex;align-items:center;justify-content:center}
+.c:active{background:var(--soft)}
+.L{font-size:22px;font-weight:900}
+.sx{color:var(--red);font-size:12px;font-weight:900;position:relative;top:-8px;margin-left:1px}
+.BX{color:var(--red);font-size:36px;font-weight:900;line-height:1}
+.BL{position:absolute;top:1px;left:4px;font-size:14px;font-weight:900;color:var(--ink)}
+.tk{width:26px;height:26px;border-radius:5px;background:var(--green);color:#fff;font-size:19px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20}
+.shade.open{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));z-index:21;max-width:560px;margin:0 auto;display:none}
+.sheet.open{display:block}
+.sheet h4{margin:0 0 12px;font-size:18px}
+.sheet select{width:100%;padding:14px;font-size:17px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button{min-width:48px;padding:12px;font-size:20px;font-weight:900;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.chips button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.done{width:100%;padding:14px;font-size:17px;font-weight:800;border:0;border-radius:10px;background:var(--accent);color:var(--onaccent);margin-top:6px}
+.hide{display:none!important}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{color-scheme:dark;--paper:#10221a;--ink:#2b1d12;--line:#8a6d3b;--soft:#dccaa2;--red:#b3121c;--green:#1c7a45;--card:#efe3c6;--accent:#c9a24b;--onaccent:#2b1d12;--gold:#e0b85a;--cream:#f1e6cc;--rule:rgba(90,60,20,.35)}
+body{background:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 4px),radial-gradient(ellipse at 50% 0%,#1f3d2d 0,#10221a 55%,#0a1510 100%) fixed;color:var(--cream);font-family:"Noto Serif",Georgia,serif}
+h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:900;font-size:64px;letter-spacing:-1px;color:var(--gold);text-shadow:0 2px 0 #6b4f17,0 8px 20px rgba(0,0,0,.6);margin:22px 16px 0}
+h1::after{content:"";display:block;height:2px;width:140px;margin-top:10px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sub{font-style:italic;opacity:.8;margin-top:12px}
+.lbl{color:var(--gold);font-family:"Noto Serif Display",Georgia,serif;font-weight:800;letter-spacing:1px}
+.seg{justify-content:space-between}
+.seg button{flex:1;max-width:60px;height:56px;padding:0;border-radius:999px;font-family:"Playfair Display",Georgia,serif;font-size:24px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.seg button.on{background:radial-gradient(circle at 35% 30%,#f6dc8e,#b8892c);border-color:#f2d27c;box-shadow:0 0 0 3px rgba(224,184,90,.3)}
+.prow{align-items:center}
+.dot{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6),var(--pc) 60%);box-shadow:0 3px 5px rgba(0,0,0,.5)}
+.prow input{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:6px;font-family:"Noto Serif",Georgia,serif}
+.go,.done{border:2px solid #f2d27c;background:linear-gradient(#e9c56e,#b8892c);color:#2b1d12;font-family:"Noto Serif Display",Georgia,serif;font-size:19px;font-weight:800;box-shadow:0 4px 0 #6b4f17,0 10px 20px rgba(0,0,0,.4)}
+.top h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:900;font-size:34px;color:var(--gold);text-shadow:0 2px 0 #6b4f17}
+.top button{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;font-family:inherit;font-size:13px}
+.sec h3{display:flex;align-items:center;gap:10px;font-family:"Noto Serif Display",Georgia,serif;font-weight:800;color:var(--gold);letter-spacing:4px;margin:0 6px 6px}
+.sec h3::before{content:"❖";font-size:14px;letter-spacing:0}
+.sec h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.grid{background:linear-gradient(135deg,#f3e8cd,#e3d2a8);color:var(--ink);border:4px double var(--line);border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 34px rgba(120,80,20,.2)}
+.hd{background:rgba(120,80,20,.1);color:var(--ink);font-size:10px;border-left:1px solid var(--rule);border-bottom:2px solid var(--line)}
+.hd b.pw{display:flex;align-items:center;justify-content:center;width:27px;height:27px;margin:0 auto 2px;border-radius:50%;font-size:14px;color:#fff;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),var(--pc) 62%);box-shadow:0 2px 3px rgba(0,0,0,.45);text-shadow:0 1px 1px rgba(0,0,0,.55)}
+.rl{border-top:1px solid var(--rule);font-family:"Noto Serif",Georgia,serif;font-size:13px;gap:6px;min-height:48px;padding:0 6px}
+.rl i{font-style:normal;font-size:16px;width:20px;text-align:center;flex:0 0 auto}
+.c{border-left:1px solid var(--rule);border-top:1px solid var(--rule);min-height:48px}
+.L{font-family:"Noto Serif",Georgia,serif;font-style:italic;font-weight:700;font-size:23px;color:#1f3a7a}
+.sx{color:var(--red);font-family:"Noto Serif Display",Georgia,serif;font-size:13px}
+.BX{font-family:"Noto Serif Display",Georgia,serif;font-weight:800;font-size:34px;color:var(--red);transform:rotate(-4deg);text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.BL{font-family:"Noto Serif",Georgia,serif;font-style:italic;color:#1f3a7a;font-size:15px}
+.tk{width:auto;height:auto;background:none;color:var(--green);font-size:32px;transform:rotate(-6deg)}
+.shade{backdrop-filter:blur(2px)}
+.sheet{background:var(--cream);color:var(--ink);border-top:5px double var(--line)}
+.sheet h4{font-family:"Noto Serif Display",Georgia,serif;font-weight:800}
+.chips button{width:48px;height:48px;padding:0;border-radius:50%;font-family:"Noto Serif",Georgia,serif;font-style:italic;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.chips button.on{background:radial-gradient(circle at 35% 30%,#f6dc8e,#b8892c);border-color:#6b4f17;color:#2b1d12}
+.hint{margin:-2px 16px 12px;font-size:13px;font-style:italic;opacity:.7}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dot{border:2px solid rgba(255,255,255,.55);padding:0;color:var(--tc,#fff);text-shadow:var(--ts,none);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 5px rgba(0,0,0,.5),inset 0 -5px 7px rgba(0,0,0,.18)}
+.hd{cursor:pointer;border-bottom:4px solid var(--pc,var(--line))}
+.hd b.pw{color:var(--tc,#fff);text-shadow:var(--ts,none);width:30px;height:30px;font-size:15px;box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 -4px 6px rgba(0,0,0,.18)}
+.c{background:transparent;background:color-mix(in srgb,var(--pc) 11%,transparent)}
+.c,.rl{min-height:52px}
+.c.fresh>*{animation:pop .24s ease-out}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.18)}100%{opacity:1}}
+.chips button,.chips button.on{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),var(--pc) 62%);color:var(--tc,#fff);text-shadow:var(--ts,none);font-style:normal;font-weight:900;border:2px solid rgba(0,0,0,.25)}
+.chips button.on{outline:3px solid var(--ink);outline-offset:2px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sw button{display:flex;align-items:center;gap:10px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;text-align:left}
+.sw button.on{border-color:#b8892c;box-shadow:0 0 0 3px rgba(224,184,90,.55)}
+.sw .dot{width:34px;height:34px;flex:0 0 auto;pointer-events:none}
+.sw small{opacity:.6;font-weight:400}
+.sheet select{font-family:"Noto Serif",Georgia,serif;font-weight:700}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,900&family=Noto+Serif:ital,wght@0,500;0,700;1,700&family=Noto+Serif+Display:wght@800&display=swap">
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="psheet"></div>
+<div class="sheet" id="sheet">
+  <h4 id="st"></h4>
+  <select id="sel">
+    <option value="">Κενό</option>
+    <option value="L">Γράμμα</option>
+    <option value="Lx">Γράμμα + μικρό χ</option>
+    <option value="X">Μεγάλο Χ</option>
+    <option value="XL">Μεγάλο Χ + γράμμα πάνω</option>
+    <option value="T">Τικ ✓</option>
+  </select>
+  <div class="chips" id="chips"></div>
+  <button class="done" id="done">Έγινε</button>
+</div>
+<script>
+var D="0 1px 1px rgba(0,0,0,.55)";
+var CH=[{n:"Πράσινος",c:"#2f8a4e",t:"#fff",s:D},{n:"Μουστάρδας",c:"#d9a521",t:"#fff",s:D},{n:"Παγώνη",c:"#2a6fb5",t:"#fff",s:D},{n:"Δαμάσκηνος",c:"#7a3b8c",t:"#fff",s:D},{n:"Φλόγα",c:"#c0222d",t:"#fff",s:D},{n:"Λευκή",c:"#f4efe2",t:"#2b1d12",s:"none"}];
+function ps(p){var c=CH[p.ci];return"--pc:"+c.c+";--tc:"+c.t+";--ts:"+c.s}
+function openPick(i){
+ var me=S.players[i],h='<h4>Χρώμα για '+esc(me.name||"Παίκτης "+(i+1))+'</h4><div class="sw">';
+ CH.forEach(function(c,k){var o=null;S.players.forEach(function(p){if(p.ci===k&&p!==me)o=p});
+  h+='<button data-k="'+k+'" class="'+(me.ci===k?'on':'')+'"><span class="dot" style="--pc:'+c.c+'"></span><span>'+c.n+(o?'<small> · '+esc(o.letter||o.name)+'</small>':'')+'</span></button>'});
+ var pe=document.getElementById("psheet");
+ pe.innerHTML=h+'</div><button class="done" id="pdone">Έγινε</button>';
+ pe.querySelectorAll(".sw button").forEach(function(b){b.onclick=function(){var k=+b.dataset.k;S.players.forEach(function(p){if(p!==me&&p.ci===k)p.ci=me.ci});me.ci=k;save();closeSheet();render()}});
+ document.getElementById("pdone").onclick=closeSheet;
+ document.getElementById("shade").classList.add("open");pe.classList.add("open");
+}
+var IC=[["🟢","🟡","🔵","🟣","🔴","⚪"],["🕯️","🗡️","🔩","🔫","🪢","🔧"],["💃","🎱","🪴","🍽️","🚪","🍳","📚","🛋️","🖋️"]];
+var SECS=[
+ {t:"ΠΟΙΟΣ;",i:["Πράσινος","Μουστάρδας","Παγώνη","Δαμάσκηνος","Φλόγα","Λευκή"]},
+ {t:"ΤΙ;",i:["Κηροπήγιο","Στιλέτο","Σωλήνας","Περίστροφο","Σχοινί","Εργαλείο"]},
+ {t:"ΠΟΥ;",i:["Αίθουσα Χορού","Αίθουσα Μπιλιάρδου","Θερμοκήπιο","Τραπεζαρία","Χολ","Κουζίνα","Βιβλιοθήκη","Σαλόνι","Δωμάτιο Μελέτης"]}
+];
+var S={step:"setup",n:4,players:[],cells:{}};
+var cur=null;
+try{var raw=localStorage.getItem("cluedo-v1");if(raw){var p=JSON.parse(raw);if(p&&p.players&&p.players.length)S=p}}catch(e){}
+function save(){try{localStorage.setItem("cluedo-v1",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ensure(){while(S.players.length<S.n)S.players.push({name:"",letter:""});S.players.length=S.n;
+ var used={};S.players.forEach(function(p){if(p.ci!=null&&!used[p.ci])used[p.ci]=1;else p.ci=null});
+ S.players.forEach(function(p){if(p.ci==null){for(var k=0;k<6;k++)if(!used[k]){p.ci=k;used[k]=1;break}}})}
+function render(){ensure();S.step==="setup"?setup():sheet()}
+function setup(){
+  ensure();
+  var h='<h1>Cluedo</h1><p class="sub">Το μυστικό σημειωματάριο του ντετέκτιβ</p><p class="lbl">Πόσοι παίζουν;</p><div class="seg">';
+  for(var k=2;k<=6;k++)h+='<button data-n="'+k+'" class="'+(k===S.n?'on':'')+'">'+k+'</button>';
+  h+='</div><p class="lbl">Ονόματα και αρχικά</p><p class="hint">Κάθε παίκτης παίρνει μόνος του ένα πιόνι. Πάτα το πιόνι για να αλλάξεις χρώμα.</p>';
+  S.players.forEach(function(p,i){
+    h+='<div class="prow"><button class="dot" data-p="'+i+'" style="'+ps(p)+'" aria-label="Χρώμα">▾</button><input class="nm" data-i="'+i+'" placeholder="Παίκτης '+(i+1)+'" value="'+esc(p.name)+'"><input class="lt" data-l="'+i+'" maxlength="2" placeholder="Α" value="'+esc(p.letter)+'"></div>';
+  });
+  h+='<button class="go" id="start">Ξεκινάμε την έρευνα</button>';
+  var a=document.getElementById("app");a.innerHTML=h;
+  a.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){S.n=+b.dataset.n;ensure();save();setup()}});
+  a.querySelectorAll(".nm").forEach(function(inp){inp.oninput=function(){var i=+inp.dataset.i,p=S.players[i];p.name=inp.value;if(!p.manual){p.letter=inp.value.trim().charAt(0).toUpperCase();a.querySelector('[data-l="'+i+'"]').value=p.letter}save()}});
+  a.querySelectorAll(".lt").forEach(function(inp){inp.oninput=function(){var p=S.players[+inp.dataset.l];p.letter=inp.value.toUpperCase();p.manual=true;inp.value=p.letter;save()}});
+  a.querySelectorAll(".dot").forEach(function(b){b.onclick=function(){openPick(+b.dataset.p)}});
+  document.getElementById("start").onclick=function(){
+    S.players.forEach(function(p,i){if(!p.letter)p.letter=String.fromCharCode(65+i)});
+    S.step="sheet";save();render();
+  };
+}
+function cellHTML(c){
+  if(!c||!c.s)return"";
+  var l=esc(c.l||"");
+  if(c.s==="L")return'<span class="L">'+l+'</span>';
+  if(c.s==="Lx")return'<span class="L">'+l+'</span><span class="sx">x</span>';
+  if(c.s==="X")return'<span class="BX">X</span>';
+  if(c.s==="XL")return'<span class="BL">'+l+'</span><span class="BX">X</span>';
+  if(c.s==="T")return'<span class="tk">✓</span>';
+  return"";
+}
+function sheet(){
+  var n=S.players.length,cols="minmax(84px,1.9fr) repeat("+n+",minmax(0,1fr))";
+  var h='<div class="top"><h2>Cluedo</h2><button id="back">Παίκτες / Νέο παιχνίδι</button></div>';
+  SECS.forEach(function(sec,si){
+    h+='<div class="sec"><h3>'+sec.t+'</h3><div class="grid" style="grid-template-columns:'+cols+'"><div class="hd" style="border-left:0"></div>';
+    S.players.forEach(function(p,i){h+='<div class="hd" data-p="'+i+'" style="'+ps(p)+'"><b class="pw">'+esc(p.letter)+'</b>'+esc(p.name)+'</div>'});
+    sec.i.forEach(function(it,ii){
+      h+='<div class="rl"><i>'+IC[si][ii]+'</i>'+it+'</div>';
+      S.players.forEach(function(p,pi){
+        var k=si+"-"+ii+"-"+pi;
+        h+='<button class="c" data-k="'+k+'" style="--pc:'+CH[p.ci].c+'">'+cellHTML(S.cells[k])+'</button>';
+      });
+    });
+    h+='</div></div>';
+  });
+  var a=document.getElementById("app");a.innerHTML=h;
+  document.getElementById("back").onclick=function(){S.step="setup";save();render()};
+  a.querySelectorAll(".hd[data-p]").forEach(function(b){b.onclick=function(){openPick(+b.dataset.p)}});
+  a.querySelectorAll(".c").forEach(function(b){b.onclick=function(){openCell(b.dataset.k)}});
+}
+function openCell(k){
+  var q=k.split("-").map(Number),c=S.cells[k]||{s:"",l:S.players[q[2]].letter};
+  cur={k:k,s:c.s||"",l:c.l||S.players[q[2]].letter};
+  document.getElementById("st").textContent=SECS[q[0]].i[q[1]]+" — "+(S.players[q[2]].name||S.players[q[2]].letter);
+  document.getElementById("sel").value=cur.s;
+  drawChips();
+  document.getElementById("shade").classList.add("open");
+  document.getElementById("sheet").classList.add("open");
+}
+function drawChips(){
+  var need=cur.s==="L"||cur.s==="Lx"||cur.s==="XL";
+  var ch=document.getElementById("chips");
+  ch.classList.toggle("hide",!need);
+  ch.innerHTML=S.players.map(function(p){return'<button data-l="'+esc(p.letter)+'" style="'+ps(p)+'" class="'+(p.letter===cur.l?'on':'')+'">'+esc(p.letter)+'</button>'}).join("");
+  ch.querySelectorAll("button").forEach(function(b){b.onclick=function(){cur.l=b.dataset.l;commit();drawChips()}});
+}
+function commit(){
+  if(!cur)return;
+  if(cur.s)S.cells[cur.k]={s:cur.s,l:cur.l};else delete S.cells[cur.k];
+  save();
+  var el=document.querySelector('[data-k="'+cur.k+'"]');
+  if(el){el.innerHTML=cellHTML(S.cells[cur.k]);el.classList.remove("fresh");void el.offsetWidth;el.classList.add("fresh");try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
+}
+function closeSheet(){
+  document.getElementById("shade").classList.remove("open");
+  document.getElementById("sheet").classList.remove("open");document.getElementById("psheet").classList.remove("open");cur=null;
+}
+document.getElementById("sel").onchange=function(){cur.s=this.value;commit();drawChips()};
+document.getElementById("done").onclick=closeSheet;
+document.getElementById("shade").onclick=closeSheet;
+try{render()}catch(e){S.step="setup";S.players.forEach(function(p){p.ci=null});try{render()}catch(e2){S={step:"setup",n:4,players:[],cells:{}};render()}}
+</script>
+</body>
+</html>
